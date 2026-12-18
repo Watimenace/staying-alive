@@ -216,6 +216,36 @@ Describe 'New-StateIcon' {
         }
         finally { $icon.Dispose() }
     }
+
+    It 'paints state <State> pixel (<X>,<Y>) <Expect>' -ForEach @(
+        @{ State = 1; X = 16; Y = 16; Expect = 'transparent' }
+        @{ State = 1; X = 16; Y = 3; Expect = '138,136,134' }
+        @{ State = 2; X = 16; Y = 28; Expect = '107,183,0' }
+        @{ State = 3; X = 16; Y = 24; Expect = '107,183,0' }
+        @{ State = 3; X = 16; Y = 2; Expect = '232,176,20' }
+    ) {
+        $icon = New-StateIcon -State $State -Size 32
+        $bmp = New-Object System.Drawing.Bitmap 32, 32
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        try { $g.DrawIcon($icon, 0, 0); $c = $bmp.GetPixel($X, $Y) }
+        finally { $g.Dispose(); $bmp.Dispose(); $icon.Dispose() }
+
+        if ($Expect -eq 'transparent') { $c.A | Should -Be 0 }
+        else { '{0},{1},{2}' -f $c.R, $c.G, $c.B | Should -Be $Expect }
+    }
+}
+
+Describe 'ConvertTo-IcoBytes' {
+    It 'writes one directory entry per size with the right dimensions' {
+        $bitmaps = @(16, 48, 256 | ForEach-Object { New-StateBitmap -State 3 -Size $_ })
+        try { $bytes = ConvertTo-IcoBytes -Bitmap $bitmaps } finally { $bitmaps | ForEach-Object { $_.Dispose() } }
+
+        [BitConverter]::ToUInt16($bytes, 2) | Should -Be 1
+        [BitConverter]::ToUInt16($bytes, 4) | Should -Be 3
+        $bytes[6] | Should -Be 16
+        $bytes[22] | Should -Be 48
+        $bytes[38] | Should -Be 0
+    }
 }
 
 Describe 'Initialize-Native' -Skip:($PSVersionTable.PSEdition -eq 'Core') {
