@@ -6,6 +6,8 @@
     ExcludeRules        = @(
         # The installer prints short coloured progress lines on purpose.
         'PSAvoidUsingWriteHost'
+        # Internal helpers of a tray app and its installer, not cmdlets meant for -WhatIf.
+        'PSUseShouldProcessForStateChangingFunctions'
     )
 
     Rules               = @{

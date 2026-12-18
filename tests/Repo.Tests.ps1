@@ -21,7 +21,8 @@ BeforeAll {
 
 Describe 'Repository hygiene' {
     It 'every PowerShell file starts with a UTF-8 BOM' {
-        $bad = Get-ChildItem -LiteralPath $RepoRoot -Recurse -File -Include *.ps1, *.psm1, *.psd1 |
+        $bad = Get-ChildItem -LiteralPath $RepoRoot -Recurse -File |
+            Where-Object { $_.Extension -in '.ps1', '.psm1', '.psd1' } |
             Where-Object { $_.FullName -notmatch '[\\/](\.git|dist|\.superpowers)[\\/]' } |
             Where-Object {
                 $b = [IO.File]::ReadAllBytes($_.FullName)

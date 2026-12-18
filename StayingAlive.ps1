@@ -217,13 +217,11 @@ function Get-PowerValue {
 }
 
 function Set-PowerValue {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Internal helper of a tray app.')]
     param([guid]$Scheme, [guid]$SubGroup, [guid]$Setting, [uint32]$AC, [uint32]$DC)
     [StayingAlive.Native]::WriteValue($Scheme, $SubGroup, $Setting, $AC, $DC)
 }
 
 function Set-ActiveScheme {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Internal helper of a tray app.')]
     param([guid]$Scheme)
     # Re-applying the active plan makes Windows pick up the values just written.
     [StayingAlive.Native]::SetActiveScheme($Scheme)
@@ -369,9 +367,8 @@ function Restore-PowerSettings {
 #endregion
 #region Tray icon ------------------------------------------------------------------------------
 
-function New-StateIcon {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Creates an in-memory icon.')]
-    [OutputType([System.Drawing.Icon])]
+function New-StateBitmap {
+    [OutputType([System.Drawing.Bitmap])]
     param([int]$State, [int]$Size = 32)
 
     $green = [System.Drawing.Color]::FromArgb(107, 183, 0)
@@ -411,22 +408,73 @@ function New-StateIcon {
         $tools | ForEach-Object { $_.Dispose() }
         $g.Dispose()
     }
+    $bmp
+}
 
-    # Build the icon from an in-memory .ico (one PNG entry): the Icon owns its handle, no leak.
-    $png = New-Object System.IO.MemoryStream
-    $bmp.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
-    $bmp.Dispose()
-    $data = $png.ToArray()
-    $ico = New-Object System.IO.MemoryStream
-    $w = New-Object System.IO.BinaryWriter $ico
-    $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]1)            # header: icon, 1 image
-    $dim = if ($Size -ge 256) { 0 } else { $Size }
-    $w.Write([byte]$dim); $w.Write([byte]$dim); $w.Write([byte]0); $w.Write([byte]0)
-    $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$data.Length); $w.Write([uint32]22)
-    $w.Write($data)
+# One icon image in the classic format: 32-bit BGRA rows bottom-up, then an empty AND mask.
+function ConvertTo-DibBytes {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Returns a byte array.')]
+    [OutputType([byte[]])]
+    param([System.Drawing.Bitmap]$Bitmap)
+
+    $w = $Bitmap.Width; $h = $Bitmap.Height
+    $rect = New-Object System.Drawing.Rectangle 0, 0, $w, $h
+    $data = $Bitmap.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadOnly, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    try {
+        $pixels = New-Object byte[] ($w * $h * 4)
+        [Runtime.InteropServices.Marshal]::Copy($data.Scan0, $pixels, 0, $pixels.Length)
+    }
+    finally { $Bitmap.UnlockBits($data) }
+
+    $maskRow = [int]([math]::Ceiling($w / 32.0) * 4)
+    $ms = New-Object System.IO.MemoryStream
+    $bw = New-Object System.IO.BinaryWriter $ms
+    $bw.Write([uint32]40); $bw.Write([int32]$w); $bw.Write([int32]($h * 2))      # BITMAPINFOHEADER, height x2 for the mask
+    $bw.Write([uint16]1); $bw.Write([uint16]32); $bw.Write([uint32]0)
+    $bw.Write([uint32]($pixels.Length + $maskRow * $h))
+    $bw.Write([int32]0); $bw.Write([int32]0); $bw.Write([uint32]0); $bw.Write([uint32]0)
+    for ($y = $h - 1; $y -ge 0; $y--) { $bw.Write($pixels, $y * $w * 4, $w * 4) }
+    $bw.Write((New-Object byte[] ($maskRow * $h)))
+    $bw.Flush()
+    , $ms.ToArray()
+}
+
+# Packs bitmaps into the bytes of an .ico file: classic images below 64 px, PNG from 64 px up.
+function ConvertTo-IcoBytes {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Returns a byte array.')]
+    [OutputType([byte[]])]
+    param([System.Drawing.Bitmap[]]$Bitmap)
+
+    $images = @(foreach ($b in $Bitmap) {
+            if ($b.Width -lt 64) { , (ConvertTo-DibBytes -Bitmap $b) }
+            else {
+                $ms = New-Object System.IO.MemoryStream
+                $b.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
+                , $ms.ToArray()
+            }
+        })
+    $out = New-Object System.IO.MemoryStream
+    $w = New-Object System.IO.BinaryWriter $out
+    $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]$images.Count)   # header: icon file, N images
+    $offset = 6 + 16 * $images.Count
+    for ($i = 0; $i -lt $images.Count; $i++) {
+        $dim = if ($Bitmap[$i].Width -ge 256) { 0 } else { $Bitmap[$i].Width }      # 0 means 256
+        $w.Write([byte]$dim); $w.Write([byte]$dim); $w.Write([byte]0); $w.Write([byte]0)
+        $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$images[$i].Length); $w.Write([uint32]$offset)
+        $offset += $images[$i].Length
+    }
+    foreach ($img in $images) { $w.Write($img) }
     $w.Flush()
-    $ico.Position = 0
-    New-Object System.Drawing.Icon $ico, $Size, $Size
+    , $out.ToArray()
+}
+
+function New-StateIcon {
+    [OutputType([System.Drawing.Icon])]
+    param([int]$State, [int]$Size = 32)
+    # Built from in-memory .ico bytes: the Icon owns its handle, nothing to free by hand.
+    $bmp = New-StateBitmap -State $State -Size $Size
+    try { $bytes = ConvertTo-IcoBytes -Bitmap $bmp } finally { $bmp.Dispose() }
+    New-Object System.Drawing.Icon (New-Object System.IO.MemoryStream (, $bytes)), $Size, $Size
 }
 
 #endregion
@@ -446,7 +494,6 @@ function Invoke-Restore {
 }
 
 function Set-AppState {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Tray app state.')]
     param([int]$State)
     $app = $script:App
     $ui = $app.Ui
@@ -498,7 +545,6 @@ function Step-AppState {
 }
 
 function Start-StayingAlive {
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Entry point of a tray app.')]
     param()
 
     $mutex = New-Object System.Threading.Mutex($false, 'Local\StayingAlive')
