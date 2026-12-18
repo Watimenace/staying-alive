@@ -1,0 +1,78 @@
+﻿name: Bug report
+description: Something does not work as expected
+labels:
+  - bug
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Staying Alive version
+      description: See Settings > Apps > Installed apps, or the release you downloaded.
+      placeholder: '1.0.0'
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      description: Run `winver` to see it.
+      placeholder: 'Windows 11 24H2 (build 26100.xxxx)'
+    validations:
+      required: true
+  - type: input
+    id: powershell
+    attributes:
+      label: PowerShell version
+      description: Output of `$PSVersionTable.PSVersion` in Windows PowerShell.
+      placeholder: '5.1.26100.xxxx'
+    validations:
+      required: true
+  - type: dropdown
+    id: state
+    attributes:
+      label: State in use
+      options:
+        - 1 - Off
+        - 2 - Awake
+        - 3 - Awake with the lid closed
+    validations:
+      required: true
+  - type: dropdown
+    id: power
+    attributes:
+      label: Power source
+      options:
+        - Plugged in
+        - On battery
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal information from this report.
+          required: true
