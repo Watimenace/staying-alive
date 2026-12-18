@@ -1,0 +1,10 @@
+﻿# Assistant and local working files
+CLAUDE.md
+.claude/
+.superpowers/
+
+# Build output
+dist/
+
+# Corrupt restore files kept for diagnosis
+*.bad
