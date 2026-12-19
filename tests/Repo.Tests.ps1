@@ -32,6 +32,32 @@ Describe 'Repository hygiene' {
         $bad | Should -BeNullOrEmpty
     }
 
+    It 'no other tracked file starts with a byte order mark' {
+        $bad = $Tracked | Where-Object { $_ -notmatch '\.(ps1|psm1|psd1)$' } | Where-Object {
+            $full = Join-Path $RepoRoot $_
+            if (-not (Test-Path -LiteralPath $full)) { return $false }
+            $b = [IO.File]::ReadAllBytes($full)
+            $b.Length -ge 3 -and $b[0] -eq 0xEF -and $b[1] -eq 0xBB -and $b[2] -eq 0xBF
+        }
+        $bad | Should -BeNullOrEmpty
+    }
+
+    It 'the application icon is a well-formed .ico file' {
+        $b = [IO.File]::ReadAllBytes((Join-Path $RepoRoot 'assets/StayingAlive.ico'))
+        [BitConverter]::ToUInt16($b, 0) | Should -Be 0   # reserved
+        [BitConverter]::ToUInt16($b, 2) | Should -Be 1   # type: icon
+        $count = [BitConverter]::ToUInt16($b, 4)
+        $count | Should -BeGreaterThan 0
+        for ($i = 0; $i -lt $count; $i++) {
+            $entry = 6 + 16 * $i
+            $size = [BitConverter]::ToUInt32($b, $entry + 8)
+            $offset = [BitConverter]::ToUInt32($b, $entry + 12)
+            ($offset + $size) | Should -BeLessOrEqual $b.Length
+            # every image is a PNG (89 50 4E 47) or starts with a 40-byte BITMAPINFOHEADER
+            [BitConverter]::ToUInt32($b, $offset) | Should -BeIn @(0x474E5089, 40)
+        }
+    }
+
     It 'no tracked file contains an absolute user path' {
         $hits = Get-TrackedMatch -Pattern '[A-Za-z]:[\\/]+Users[\\/]+'
         $hits | Should -BeNullOrEmpty

@@ -1,4 +1,4 @@
-﻿changelog:
+changelog:
   exclude:
     labels:
       - skip-changelog

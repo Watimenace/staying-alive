@@ -1,4 +1,4 @@
-﻿# Code of Conduct
+# Code of Conduct
 
 This project adopts the **Contributor Covenant, version 3.0**, by reference. The full text is here:
 
