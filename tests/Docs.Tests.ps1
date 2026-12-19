@@ -120,6 +120,35 @@ Describe 'GitHub Pages site' {
         @([regex]::Matches($text, '<h1\b')).Count | Should -Be 1
     }
 
+    It 'raster images have the sizes the platforms expect' {
+        Add-Type -AssemblyName System.Drawing
+        foreach ($case in @(
+                @{ File = 'assets/img/og-image.png'; W = 1200; H = 630 }
+                @{ File = 'assets/img/social-preview.png'; W = 1280; H = 640 }
+                @{ File = 'assets/img/apple-touch-icon.png'; W = 180; H = 180 })) {
+            $path = Join-Path $Docs $case.File
+            (Get-Item -LiteralPath $path).Length | Should -BeLessThan 1MB -Because $case.File
+            $image = [Drawing.Image]::FromFile($path)
+            try { "$($image.Width)x$($image.Height)" | Should -Be "$($case.W)x$($case.H)" -Because $case.File }
+            finally { $image.Dispose() }
+        }
+        $ico = [IO.File]::ReadAllBytes((Join-Path $Docs 'favicon.ico'))
+        [BitConverter]::ToUInt16($ico, 2) | Should -Be 1
+        $sizes = for ($i = 0; $i -lt [BitConverter]::ToUInt16($ico, 4); $i++) { $ico[6 + 16 * $i] }
+        $sizes | Should -Be @(16, 32, 48)
+    }
+
+    It '<Page> links the favicon and the touch icon' -ForEach @(
+        @{ Page = 'index.html' }
+        @{ Page = 'fr/index.html' }
+        @{ Page = '404.html' }
+    ) {
+        $text = Read-Text (Join-Path $Docs $Page)
+        $text | Should -Match '<link rel="icon" href="[^"]*favicon\.ico" sizes="32x32">'
+        $text | Should -Match '<link rel="icon" href="[^"]*icon\.svg" type="image/svg\+xml">'
+        $text | Should -Match '<link rel="apple-touch-icon" href="[^"]*apple-touch-icon\.png">'
+    }
+
     It 'the English and French pages have the same sections in the same order' {
         $ids = { param($p) @([regex]::Matches((Read-Text (Join-Path $Docs $p)), '<section\b[^>]*\bid="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }) }
         $en = & $ids 'index.html'
