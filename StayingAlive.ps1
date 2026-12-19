@@ -498,6 +498,10 @@ function Set-AppState {
     $app = $script:App
     $ui = $app.Ui
 
+    # Already lid-closed: a second snapshot is impossible (the file exists), so overriding
+    # again could write "do nothing" into another power plan with nothing to put it back.
+    if ($State -eq 3 -and $app.Current -eq 3) { return }
+
     if ($State -eq 3) {
         $battery = Get-BatteryStatus
         $State = Resolve-TargetState -Requested 3 -PolicyManaged $app.Policy -Battery $battery
@@ -529,6 +533,16 @@ function Set-AppState {
     if ($State -gt 1) { Send-ZeroMouseMove }
     $app.Tray.Icon = $app.Icons[$State]
     $app.Tray.Text = $ui["Tip$State"]
+}
+
+function Start-AppTray {
+    # Show the icon first: ShowBalloonTip does nothing on a hidden NotifyIcon, and the
+    # startup restore below may need to warn that settings left by a crash could not be put back.
+    $app = $script:App
+    $app.Tray.Icon = $app.Icons[1]
+    $app.Tray.Text = $app.Ui.Tip1
+    $app.Tray.Visible = $true
+    Set-AppState -State 1
 }
 
 function Step-AppState {
@@ -604,8 +618,7 @@ function Start-StayingAlive {
 
         $app.Session.add_SessionEnding({ Invoke-Restore; Disable-SystemRequired })
 
-        Set-AppState -State 1   # also puts back settings left by a crash
-        $app.Tray.Visible = $true
+        Start-AppTray   # also puts back settings left by a crash
         [System.Windows.Forms.Application]::Run()
     }
     finally {
