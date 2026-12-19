@@ -1,4 +1,4 @@
-﻿# Contributing to Staying Alive
+# Contributing to Staying Alive
 
 Thanks for wanting to help. Staying Alive is a small tool, and I would like to keep it small, readable and safe. Bug reports, ideas and pull requests are all welcome.
 
