@@ -6,8 +6,8 @@
     Left click cycles through three states (right click opens the menu):
       1. Off: grey ring. Windows behaves as usual.
       2. Awake: green check. Every 60 seconds a zero-pixel mouse move resets the Windows
-         idle timer, so chat apps keep showing you as available and the PC does not sleep
-         on idle while your session is open. The cursor never moves.
+         idle timer, so the PC stays active for your programs (chat apps, for example, keep
+         showing you as available) and does not sleep on idle while your session is open. The cursor never moves.
       3. Awake, even with the lid closed: green check in a gold ring. Same as 2, and:
          closing the lid does nothing, idle sleep is set to Never (on battery and plugged
          in), and a "system required" power request keeps long jobs running with the

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="346" viewBox="0 0 760 346" role="img" aria-labelledby="title desc">
 <title id="title">What happens when you close the lid</title>
-<desc id="desc">Two timelines. Windows default: when the lid closes, the PC sleeps, jobs freeze and chat shows you as Away. Staying Alive third state: when the lid closes, the screen turns off but the PC keeps running and jobs continue. Leaving the third state restores the original settings.</desc>
+<desc id="desc">Two timelines. Windows default: when the lid closes, the PC sleeps and jobs freeze. Staying Alive third state: when the lid closes, the screen turns off but the PC keeps running and jobs continue. Leaving the third state restores the original settings.</desc>
 <style>.d{font-family:"Barlow Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif;font-weight:700;font-stretch:condensed}.b{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,sans-serif}.t{fill:#142B5C}.m{fill:#46526E}.c0{fill:#F1F2EE;stroke:none;stroke-width:3}.t0{fill:#142B5C}.c1{fill:#E4F1CF;stroke:none;stroke-width:3}.t1{fill:#142B5C}.c2{fill:#142B5C;stroke:none;stroke-width:3}.t2{fill:#FFFFFF}.cg{fill:#6BB700}.tg{fill:#142B5C}.cc{fill:none;stroke:#142B5C;stroke-width:3}.ln{fill:none;stroke:#142B5C;stroke-width:8;stroke-linejoin:miter}.ah{fill:#142B5C}.mk{stroke:#142B5C;stroke-width:3}.pu{fill:none;stroke:#6BB700;stroke-width:7;stroke-linejoin:miter}.fl{fill:none;stroke:#8A8886;stroke-width:7}</style>
 <rect x="393.5" y="173.5" width="361" height="123" rx="6" class="c2"/>
 <text x="392" y="24" class="d t" font-size="20" text-anchor="middle">Lid closed</text>
@@ -9,7 +9,7 @@
 <text x="0" y="130" class="b m" font-size="14">lid closed = sleep</text>
 <path d="M190,110 H222 L232,118 L244,76 L256,128 L266,110 H312 L322,118 L334,76 L346,128 L356,110 H392" class="pu"/>
 <path d="M392,110 H756" class="fl"/>
-<text x="410" y="152" class="b m" font-size="14.5">Sleeps: jobs freeze, chat shows Away.</text>
+<text x="410" y="152" class="b m" font-size="14.5">Sleeps: jobs freeze until reopened.</text>
 <g transform="translate(0 194) scale(0.875)"><circle cx="16" cy="16" r="16" fill="#E8B014"/><circle cx="16" cy="16" r="11" fill="#6BB700"/><polyline points="10,16 14,20 22,12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></g>
 <text x="36" y="216" class="d t" font-size="22">Staying Alive</text>
 <text x="0" y="244" class="b m" font-size="14">state 3</text>

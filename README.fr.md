@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>Une petite icône qui garde votre PC Windows éveillé.</strong><br>
-  Votre statut reste « Disponible » et les longues tâches continuent, même capot fermé.
+  <strong>Une petite icône qui garde votre PC Windows actif pour les programmes dont vous avez besoin.</strong><br>
+  Pas d'inactivité, pas de mise en veille, et les longues tâches continuent, même capot fermé.
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 Deux agacements quotidiens sur un portable Windows :
 
-- **Vous détournez les yeux cinq minutes et votre statut passe à « Absent »**, alors que vous lisez, réfléchissez ou êtes au téléphone.
+- **Windows vous croit inactif au bout de quelques minutes**, alors que vous lisez, réfléchissez ou êtes au téléphone : l'écran s'assombrit, le PC se met en veille, et les programmes qui suivent votre activité vous considèrent comme absent (Teams, par exemple, vous passe « Absent »).
 - **Vous fermez le capot et tout s'arrête** : la compilation, le téléchargement, l'agent de code IA qui avait encore vingt minutes de travail.
 
 Staying Alive règle les deux en un clic, et remet vos réglages quand vous avez fini.
@@ -38,7 +38,7 @@ Staying Alive règle les deux en un clic, et remet vos réglages quand vous avez
 ## Fonctionnalités
 
 - **Trois statuts, un clic.** Le clic gauche fait défiler Désactivé → Actif → Actif, même capot fermé. Le clic droit ouvre un menu.
-- **Le statut reste « Disponible ».** En mode Actif, un mouvement de souris de zéro pixel toutes les 60 secondes remet à zéro le compteur d'inactivité de Windows. Le curseur ne bouge jamais.
+- **Le PC reste actif.** En mode Actif, un mouvement de souris de zéro pixel toutes les 60 secondes remet à zéro le compteur d'inactivité de Windows : vos programmes favoris voient un PC actif (Teams, par exemple, vous affiche toujours « Disponible »). Le curseur ne bouge jamais.
 - **Le travail continue capot fermé.** Dans le troisième statut, fermer le capot ne fait rien, la mise en veille passe à « Jamais », et une demande d'alimentation « système requis » garde les tâches en marche écran éteint, même session verrouillée.
 - **Vos réglages reviennent.** Les valeurs d'origine du capot et de la veille sont enregistrées d'abord, puis remises quand vous quittez le troisième statut, quittez l'outil, fermez la session ou éteignez, et au lancement suivant après un plantage.
 - **Prudent par défaut.** Les stratégies d'entreprise sont détectées (le troisième statut est alors désactivé), et le troisième statut se coupe tout seul à 10 % de batterie.
@@ -76,7 +76,7 @@ Chaque version porte aussi une [attestation de provenance](https://docs.github.c
 | Icône | Statut | Effet |
 |:---:|---|---|
 | <img src="docs/assets/img/state-1.svg" width="20" alt=""> | **Désactivé** | Rien. Windows se comporte comme d'habitude. |
-| <img src="docs/assets/img/state-2.svg" width="20" alt=""> | **Actif** | Remet le compteur d'inactivité à zéro toutes les 60 s : votre statut reste « Disponible » et le PC ne se met pas en veille par inactivité tant que la session est ouverte. |
+| <img src="docs/assets/img/state-2.svg" width="20" alt=""> | **Actif** | Remet le compteur d'inactivité à zéro toutes les 60 s : le PC reste actif pour vos programmes et ne se met pas en veille par inactivité tant que la session est ouverte. |
 | <img src="docs/assets/img/state-3.svg" width="20" alt=""> | **Actif, même capot fermé** | Comme Actif, et en plus : fermer le capot ne fait rien, la veille passe à « Jamais » et les longues tâches continuent écran éteint, session verrouillée ou non. |
 
 Staying Alive démarre toujours en **Désactivé**. Le quitter depuis le menu remet tout en place.
@@ -88,7 +88,7 @@ Staying Alive démarre toujours en **Désactivé**. Le quitter depuis le menu re
   <img src="docs/assets/img/diagram-states-fr.svg" alt="Le clic gauche fait défiler Désactivé, Actif et Actif même capot fermé, puis revient à Désactivé." width="760">
 </picture>
 
-**Fermer le capot.** Par défaut, Windows se met en veille : les tâches se figent et vous passez « Absent ». Dans le troisième statut, l'écran s'éteint mais le PC continue de tourner.
+**Fermer le capot.** Par défaut, Windows se met en veille : les tâches se figent jusqu'à la réouverture. Dans le troisième statut, l'écran s'éteint mais le PC continue de tourner.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/img/diagram-lid-fr-dark.svg">
@@ -107,9 +107,9 @@ Sous le capot, uniquement des API Windows documentées : `mouse_event` pour le m
 ## Questions fréquentes
 
 <details>
-<summary><strong>Est-ce que je reste « Disponible » dans Teams ou Slack ?</strong></summary>
+<summary><strong>Est-ce que ça marche avec Teams, Slack et les autres applications qui suivent votre activité ?</strong></summary>
 
-Oui, tant que la session est ouverte. Teams, Slack et la plupart des messageries vous passent « Absent » après quelques minutes sans clavier ni souris (cinq minutes dans Teams). Le mouvement de zéro pixel remet ce compteur à zéro. Staying Alive ne touche pas aux applications elles-mêmes.
+Oui, tant que la session est ouverte. Ces applications se fient au compteur d'inactivité de Windows (Teams, par exemple, vous passe « Absent » après cinq minutes sans clavier ni souris), et le mouvement de zéro pixel remet ce compteur à zéro chaque minute. Staying Alive ne touche pas aux applications elles-mêmes.
 </details>
 
 <details>
@@ -121,7 +121,7 @@ Les messageries considèrent une session verrouillée comme absente, quoi qu'il 
 <details>
 <summary><strong>Est-ce autorisé au travail ?</strong></summary>
 
-Cela dépend de votre employeur. Certaines entreprises interdisent les outils qui gardent un ordinateur éveillé ou un statut disponible. Vérifiez les règles de la vôtre. Staying Alive ne cache pas ce qu'il fait : il est visible dans la zone de notification et listé dans les applications installées.
+Cela dépend de votre employeur. Certaines entreprises interdisent les outils qui gardent un ordinateur actif. Vérifiez les règles de la vôtre. Staying Alive ne cache pas ce qu'il fait : il est visible dans la zone de notification et listé dans les applications installées.
 </details>
 
 <details>
@@ -182,10 +182,10 @@ Dans un terminal ouvert en administrateur, lancez `powercfg /requests`. Tant que
 
 ## Comparaison avec d'autres outils
 
-| | Statut « Disponible » | Tourne capot fermé | Remet vos réglages | Sans admin ni installeur | Open source |
+| | Remet à zéro l'inactivité | Tourne capot fermé | Remet vos réglages | Sans admin ni installeur | Open source |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Staying Alive** | ✅ | ✅ | ✅ | ✅ | ✅ MIT |
-| PowerToys Awake | ❌ empêche la veille, pas le statut absent | ❌ | rien à remettre | ❌ fait partie de PowerToys | ✅ MIT |
+| PowerToys Awake | ❌ empêche seulement la veille | ❌ | rien à remettre | ❌ fait partie de PowerToys | ✅ MIT |
 | Agitateurs de souris | ✅ | ❌ | rien à remettre | ✅ | certains |
 | Utilitaires de capot (NoSleep, LidAwake…) | ❌ | ✅ | variable | variable | ✅ |
 | Changer le réglage du capot à la main | ❌ | ✅ | à vous d'y penser | ✅ | — |

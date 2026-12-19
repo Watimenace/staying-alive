@@ -96,21 +96,21 @@ function Beat([double]$x, [double]$b) {
 $Strings = @{
     en = @{
         trayTitle = 'The three Staying Alive tray icons'
-        trayDesc  = '1 Off: a grey ring, Windows as usual. 2 Awake: a green disc with a white check, your status stays Available. 3 Lid closed too: the same check inside a gold ring, the PC keeps running with the lid closed.'
+        trayDesc  = '1 Off: a grey ring, Windows as usual. 2 Awake: a green disc with a white check, the PC stays active for your programs. 3 Lid closed too: the same check inside a gold ring, the PC keeps running with the lid closed.'
         name      = 'Off', 'Awake', 'Lid closed too'
-        traySub   = 'Windows as usual', 'Status stays Available', 'Runs with the lid closed'
+        traySub   = 'Windows as usual', 'PC stays active', 'Runs with the lid closed'
 
         statesTitle = 'Left click cycles through three states'
-        statesDesc  = '1 Off: Windows as usual. 2 Awake: a zero-pixel mouse nudge every 60 seconds keeps your status Available and the PC awake. 3 Lid closed too: closing the lid does nothing and sleep is set to Never; the original settings are saved first. Clicking again goes back to Off and restores the settings.'
-        statesLines = @(@('Windows as usual.'), @('A zero-pixel nudge every', '60 s keeps your status', 'Available and the PC up.'), @('Closing the lid does', 'nothing, sleep is Never.', 'Settings saved first.'))
+        statesDesc  = '1 Off: Windows as usual. 2 Awake: a zero-pixel mouse nudge every 60 seconds keeps the PC active for your programs and awake. 3 Lid closed too: closing the lid does nothing and sleep is set to Never; the original settings are saved first. Clicking again goes back to Off and restores the settings.'
+        statesLines = @(@('Windows as usual.'), @('A zero-pixel nudge every', '60 s keeps the PC active', 'for your programs.'), @('Closing the lid does', 'nothing, sleep is Never.', 'Settings saved first.'))
         statesBack  = 'Click again: back to Off, settings restored'
 
         lidTitle   = 'What happens when you close the lid'
-        lidDesc    = 'Two timelines. Windows default: when the lid closes, the PC sleeps, jobs freeze and chat shows you as Away. Staying Alive third state: when the lid closes, the screen turns off but the PC keeps running and jobs continue. Leaving the third state restores the original settings.'
+        lidDesc    = 'Two timelines. Windows default: when the lid closes, the PC sleeps and jobs freeze. Staying Alive third state: when the lid closes, the screen turns off but the PC keeps running and jobs continue. Leaving the third state restores the original settings.'
         lidMark    = 'Lid closed'
         lidRowA    = 'Windows default'
         lidRowASub = 'lid closed = sleep'
-        lidRowAText = 'Sleeps: jobs freeze, chat shows Away.'
+        lidRowAText = 'Sleeps: jobs freeze until reopened.'
         lidRowB    = 'Staying Alive'
         lidRowBSub = 'state 3'
         lidRowBText = 'Screen off: jobs keep running.'
@@ -129,21 +129,21 @@ $Strings = @{
     }
     fr = @{
         trayTitle = 'Les trois icônes de Staying Alive'
-        trayDesc  = "1 Désactivé : un anneau gris, Windows comme d’habitude. 2 Actif : un disque vert avec un validé blanc, votre statut reste Disponible. 3 Même capot fermé : le même validé dans un anneau doré, le PC continue de tourner capot fermé."
+        trayDesc  = "1 Désactivé : un anneau gris, Windows comme d’habitude. 2 Actif : un disque vert avec un validé blanc, le PC reste actif pour vos programmes. 3 Même capot fermé : le même validé dans un anneau doré, le PC continue de tourner capot fermé."
         name      = 'Désactivé', 'Actif', 'Même capot fermé'
-        traySub   = "Windows comme d’habitude", 'Statut toujours Disponible', 'Tourne capot fermé'
+        traySub   = "Windows comme d’habitude", 'PC toujours actif', 'Tourne capot fermé'
 
         statesTitle = 'Le clic gauche fait défiler trois statuts'
-        statesDesc  = "1 Désactivé : Windows comme d’habitude. 2 Actif : la souris bouge de 0 pixel toutes les 60 secondes, votre statut reste Disponible et le PC éveillé. 3 Même capot fermé : fermer le capot ne fait rien et la veille passe sur Jamais ; les réglages d’origine sont sauvés avant. Un nouveau clic revient à Désactivé et remet les réglages."
-        statesLines = @(@('Windows comme', "d’habitude."), @('Souris bougée de 0 pixel', 'toutes les 60 s : statut', 'Disponible, sans veille.'), @('Fermer le capot ne fait', 'rien, veille sur Jamais.', 'Réglages sauvés avant.'))
+        statesDesc  = "1 Désactivé : Windows comme d’habitude. 2 Actif : la souris bouge de 0 pixel toutes les 60 secondes, le PC reste actif pour vos programmes, sans veille. 3 Même capot fermé : fermer le capot ne fait rien et la veille passe sur Jamais ; les réglages d’origine sont sauvés avant. Un nouveau clic revient à Désactivé et remet les réglages."
+        statesLines = @(@('Windows comme', "d’habitude."), @('Souris bougée de 0 pixel', 'toutes les 60 s : PC actif', 'pour vos programmes.'), @('Fermer le capot ne fait', 'rien, veille sur Jamais.', 'Réglages sauvés avant.'))
         statesBack  = 'Nouveau clic : retour à Désactivé, réglages remis'
 
         lidTitle   = 'Ce qui se passe quand on ferme le capot'
-        lidDesc    = "Deux frises. Windows par défaut : capot fermé, le PC se met en veille, les tâches gèlent et le statut passe Absent. Troisième statut de Staying Alive : capot fermé, l’écran s’éteint mais le PC continue et les tâches avancent. Quitter le troisième statut remet les réglages d’origine."
+        lidDesc    = "Deux frises. Windows par défaut : capot fermé, le PC se met en veille et les tâches gèlent. Troisième statut de Staying Alive : capot fermé, l’écran s’éteint mais le PC continue et les tâches avancent. Quitter le troisième statut remet les réglages d’origine."
         lidMark    = 'Capot fermé'
         lidRowA    = 'Windows par défaut'
         lidRowASub = 'capot fermé = veille'
-        lidRowAText = 'Veille : tâches gelées, statut Absent.'
+        lidRowAText = "Veille : tâches gelées jusqu’à la réouverture."
         lidRowB    = 'Staying Alive'
         lidRowBSub = 'statut 3'
         lidRowBText = 'Écran éteint : les tâches continuent.'

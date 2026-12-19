@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>A small tray icon that keeps your Windows PC awake.</strong><br>
-  Your chat status stays available, and long jobs keep running, even with the lid closed.
+  <strong>A small tray icon that keeps your Windows PC active for the programs you rely on.</strong><br>
+  No idle timeout, no sleep, and long jobs keep running, even with the lid closed.
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 Two everyday annoyances on a Windows laptop:
 
-- **You look away for five minutes and your status turns to Away**, while you are reading, thinking or on the phone.
+- **Windows decides you are idle after a few minutes**, while you are reading, thinking or on the phone: the screen dims, the PC goes to sleep, and programs that follow your activity treat you as away (Teams, for example, shows you as Away).
 - **You close the lid and everything stops**: the build, the download, the AI coding agent that still had twenty minutes of work.
 
 Staying Alive fixes both with one click, and puts your settings back when you are done.
@@ -38,7 +38,7 @@ Staying Alive fixes both with one click, and puts your settings back when you ar
 ## Features
 
 - **Three states, one click.** Left click cycles Off → Awake → Awake with the lid closed. Right click opens a menu.
-- **Presence stays available.** In Awake, a zero-pixel mouse move every 60 seconds resets the Windows idle timer. The cursor never moves.
+- **The PC stays active.** In Awake, a zero-pixel mouse move every 60 seconds resets the Windows idle timer, so your favourite programs see an active PC (Teams, for example, keeps showing you as available). The cursor never moves.
 - **Keeps working with the lid closed.** In the third state, closing the lid does nothing, sleep is set to Never, and a "system required" power request keeps jobs running with the screen off, even when the session is locked.
 - **Your settings come back.** The original lid and sleep values are saved first and restored when you leave the third state, quit, sign out or shut down, and at the next start after a crash.
 - **Safe by default.** Organisation policies are detected (the third state is then disabled), and the third state switches itself off at 10 % battery.
@@ -76,7 +76,7 @@ Each release also carries a [build provenance attestation](https://docs.github.c
 | Icon | State | What it does |
 |:---:|---|---|
 | <img src="docs/assets/img/state-1.svg" width="20" alt=""> | **Off** | Nothing. Windows behaves as usual. |
-| <img src="docs/assets/img/state-2.svg" width="20" alt=""> | **Awake** | Resets the idle timer every 60 s: your status stays available and the PC does not sleep on idle while your session is open. |
+| <img src="docs/assets/img/state-2.svg" width="20" alt=""> | **Awake** | Resets the idle timer every 60 s: the PC stays active for your programs and does not sleep on idle while your session is open. |
 | <img src="docs/assets/img/state-3.svg" width="20" alt=""> | **Awake, even with the lid closed** | Same as Awake, plus: closing the lid does nothing, sleep is set to Never and long jobs keep running with the screen off, locked or not. |
 
 Staying Alive always starts in **Off**. Quitting it from the menu puts everything back.
@@ -88,7 +88,7 @@ Staying Alive always starts in **Off**. Quitting it from the menu puts everythin
   <img src="docs/assets/img/diagram-states.svg" alt="Left click cycles through Off, Awake and Awake with the lid closed, then back to Off." width="760">
 </picture>
 
-**Closing the lid.** By default Windows goes to sleep: jobs freeze and you show as Away. In the third state, the screen turns off but the PC keeps running.
+**Closing the lid.** By default Windows goes to sleep: jobs freeze until you open it again. In the third state, the screen turns off but the PC keeps running.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/img/diagram-lid-dark.svg">
@@ -107,9 +107,9 @@ Under the hood it uses documented Windows APIs only: `mouse_event` for the zero-
 ## FAQ
 
 <details>
-<summary><strong>Does it keep me "Available" in Teams or Slack?</strong></summary>
+<summary><strong>Does it work with Teams, Slack and other apps that follow your activity?</strong></summary>
 
-Yes, while your session is open. Teams, Slack and most chat apps switch you to Away after a few minutes without keyboard or mouse input (five minutes in Teams). The zero-pixel move resets that timer. Staying Alive does not touch the apps themselves.
+Yes, while your session is open. These apps rely on the Windows idle timer (Teams, for example, shows you as Away after five minutes without keyboard or mouse input), and the zero-pixel move resets that timer every minute. Staying Alive does not touch the apps themselves.
 </details>
 
 <details>
@@ -121,7 +121,7 @@ Chat apps treat a locked session as Away, whatever happens. Staying Alive cannot
 <details>
 <summary><strong>Is it allowed at work?</strong></summary>
 
-That depends on your employer. Some companies forbid tools that keep a computer awake or a status available. Check your company's rules. Staying Alive does not hide what it does: it is visible in the notification area and listed in Installed apps.
+That depends on your employer. Some companies forbid tools that keep a computer active. Check your company's rules. Staying Alive does not hide what it does: it is visible in the notification area and listed in Installed apps.
 </details>
 
 <details>
@@ -182,10 +182,10 @@ In a terminal opened as administrator, run `powercfg /requests`. While the third
 
 ## Compared with other tools
 
-| | Status stays available | Runs with the lid closed | Puts your settings back | No admin, no installer needed | Open source |
+| | Resets the idle timer | Runs with the lid closed | Puts your settings back | No admin, no installer needed | Open source |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Staying Alive** | ✅ | ✅ | ✅ | ✅ | ✅ MIT |
-| PowerToys Awake | ❌ prevents sleep, not idle status | ❌ | nothing to restore | ❌ part of PowerToys | ✅ MIT |
+| PowerToys Awake | ❌ prevents sleep only | ❌ | nothing to restore | ❌ part of PowerToys | ✅ MIT |
 | Mouse jigglers | ✅ | ❌ | nothing to restore | ✅ | some |
 | Lid utilities (NoSleep, LidAwake…) | ❌ | ✅ | varies | varies | ✅ |
 | Changing the lid setting by hand | ❌ | ✅ | you have to remember | ✅ | — |

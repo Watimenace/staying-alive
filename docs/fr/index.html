@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staying Alive : gardez votre PC Windows éveillé, même capot fermé</title>
-<meta name="description" content="Une icône gratuite pour Windows 10 et 11. Un clic garde votre statut Disponible et votre PC éveillé ; un second clic le laisse travailler capot fermé. Vos réglages d’alimentation sont remis après.">
+<meta name="description" content="Une icône gratuite pour Windows 10 et 11. Un clic garde votre PC actif pour vos programmes ; un second clic le laisse travailler capot fermé. Vos réglages d’alimentation sont remis après.">
 <link rel="canonical" href="https://watimenace.github.io/staying-alive/fr/">
 <link rel="alternate" hreflang="en" href="https://watimenace.github.io/staying-alive/">
 <link rel="alternate" hreflang="fr" href="https://watimenace.github.io/staying-alive/fr/">
@@ -86,7 +86,7 @@
       <div>
         <ol class="states" aria-label="Les trois statuts, dans l’ordre des clics">
           <li class="state s1"><span class="n" aria-hidden="true">1</span><svg aria-hidden="true"><use href="#t1"/></svg><span class="lbl"><b>Désactivé</b><small>Windows comme d’habitude</small></span></li>
-          <li class="state s2"><span class="n" aria-hidden="true">2</span><svg aria-hidden="true"><use href="#t2"/></svg><span class="lbl"><b>Actif</b><small>Statut toujours Disponible</small></span></li>
+          <li class="state s2"><span class="n" aria-hidden="true">2</span><svg aria-hidden="true"><use href="#t2"/></svg><span class="lbl"><b>Actif</b><small>PC toujours actif</small></span></li>
           <li class="state s3"><span class="n" aria-hidden="true">3</span><svg aria-hidden="true"><use href="#t3"/></svg><span class="lbl"><b>Même capot fermé</b><small>Tourne capot fermé</small></span></li>
         </ol>
         <div class="tray" data-demo data-names='["Désactivé", "Actif", "Même capot fermé"]' data-prefix="Staying Alive&nbsp;: " hidden>
@@ -102,8 +102,8 @@
     <h2 class="sr-only" id="uses-h">À quoi il sert</h2>
     <div class="wrap">
       <div class="use use-present">
-        <h3>Rester présent</h3>
-        <p>La souris bouge de zéro pixel toutes les 60&nbsp;secondes, ce qui remet à zéro le compteur d’inactivité de Windows. Les messageries vous affichent toujours disponible, et le PC ne se met pas en veille pendant que vous lisez.</p>
+        <h3>Garder le PC actif</h3>
+        <p>La souris bouge de zéro pixel toutes les 60&nbsp;secondes, ce qui remet à zéro le compteur d’inactivité de Windows. Vos programmes favoris voient un PC actif (Teams, par exemple, vous affiche toujours disponible), et le PC ne se met pas en veille pendant que vous lisez.</p>
         <p class="how"><svg aria-hidden="true"><use href="#t2"/></svg>Un clic&nbsp;: statut 2.</p>
       </div>
       <div class="use use-lid">
@@ -135,13 +135,13 @@
         <figure class="fig">
           <figcaption>
             <h3>Fermer le capot</h3>
-            <p>Par défaut, Windows se met en veille quand vous fermez le capot&#8239;: les tâches gèlent et les messageries vous affichent Absent. En statut 3, l’écran s’éteint mais le PC continue de tourner, verrouillé ou non.</p>
+            <p>Par défaut, Windows se met en veille quand vous fermez le capot&#8239;: les tâches gèlent jusqu’à la réouverture. En statut 3, l’écran s’éteint mais le PC continue de tourner, verrouillé ou non.</p>
             <p>Un portable fermé qui travaille chauffe quand même&#8239;: ne le rangez pas dans un sac. Sur batterie, le statut 3 se coupe tout seul à 10&nbsp;%.</p>
           </figcaption>
           <div class="dg">
             <picture>
               <source srcset="../assets/img/diagram-lid-fr-dark.svg" media="(prefers-color-scheme: dark)">
-              <img src="../assets/img/diagram-lid-fr.svg" width="760" height="346" loading="lazy" alt="Deux frises. Windows par défaut : capot fermé, le pouls s’aplatit, le PC se met en veille et le statut passe Absent. Statut 3 : le pouls continue de battre écran éteint et finit sur un validé.">
+              <img src="../assets/img/diagram-lid-fr.svg" width="760" height="346" loading="lazy" alt="Deux frises. Windows par défaut : capot fermé, le pouls s’aplatit, le PC se met en veille et les tâches gèlent. Statut 3 : le pouls continue de battre écran éteint et finit sur un validé.">
             </picture>
             <a class="dg-open" href="../assets/img/diagram-lid-fr.svg">Ouvrir le schéma en grand</a>
           </div>
@@ -196,8 +196,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code></pre><b
       <h2 id="faq-h">Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Est-ce que je reste Disponible dans Teams ou Slack&#8239;?</summary>
-          <p>Oui, tant que la session est ouverte. Les messageries passent en Absent après quelques minutes sans clavier ni souris&#8239;; le mouvement de zéro pixel remet ce compteur à zéro. Staying Alive ne touche pas aux applications elles-mêmes.</p>
+          <summary>Est-ce que ça marche avec Teams, Slack et les autres applications qui suivent votre activité&#8239;?</summary>
+          <p>Oui, tant que la session est ouverte. Ces applications se fient au compteur d’inactivité de Windows, que le mouvement de zéro pixel remet à zéro chaque minute. Staying Alive ne touche pas aux applications elles-mêmes.</p>
         </details>
         <details>
           <summary>Pourquoi suis-je Absent quand mon PC est verrouillé&#8239;?</summary>
@@ -205,7 +205,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code></pre><b
         </details>
         <details>
           <summary>Est-ce autorisé au travail&#8239;?</summary>
-          <p>Cela dépend de votre employeur&#8239;: certains interdisent les outils qui gardent un ordinateur éveillé ou un statut disponible. Vérifiez les règles de votre entreprise. Staying Alive ne se cache pas&#8239;: il est dans la zone de notification et dans les applications installées.</p>
+          <p>Cela dépend de votre employeur&#8239;: certains interdisent les outils qui gardent un ordinateur actif. Vérifiez les règles de votre entreprise. Staying Alive ne se cache pas&#8239;: il est dans la zone de notification et dans les applications installées.</p>
         </details>
         <details>
           <summary>Mon organisation gère les réglages d’alimentation.</summary>

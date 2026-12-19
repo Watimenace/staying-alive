@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staying Alive: keep your Windows PC awake, even with the lid closed</title>
-<meta name="description" content="A free tray icon for Windows 10 and 11. One click keeps your status Available and your PC awake; a second click keeps it working with the lid closed. Your power settings are put back after.">
+<meta name="description" content="A free tray icon for Windows 10 and 11. One click keeps your PC active for your programs; a second click keeps it working with the lid closed. Your power settings are put back after.">
 <link rel="canonical" href="https://watimenace.github.io/staying-alive/">
 <link rel="alternate" hreflang="en" href="https://watimenace.github.io/staying-alive/">
 <link rel="alternate" hreflang="fr" href="https://watimenace.github.io/staying-alive/fr/">
@@ -86,7 +86,7 @@
       <div>
         <ol class="states" aria-label="The three states, in click order">
           <li class="state s1"><span class="n" aria-hidden="true">1</span><svg aria-hidden="true"><use href="#t1"/></svg><span class="lbl"><b>Off</b><small>Windows as usual</small></span></li>
-          <li class="state s2"><span class="n" aria-hidden="true">2</span><svg aria-hidden="true"><use href="#t2"/></svg><span class="lbl"><b>Awake</b><small>Status stays Available</small></span></li>
+          <li class="state s2"><span class="n" aria-hidden="true">2</span><svg aria-hidden="true"><use href="#t2"/></svg><span class="lbl"><b>Awake</b><small>PC stays active</small></span></li>
           <li class="state s3"><span class="n" aria-hidden="true">3</span><svg aria-hidden="true"><use href="#t3"/></svg><span class="lbl"><b>Lid closed too</b><small>Runs with the lid closed</small></span></li>
         </ol>
         <div class="tray" data-demo data-names='["Off", "Awake", "Lid closed too"]' data-prefix="Staying Alive: " hidden>
@@ -102,8 +102,8 @@
     <h2 class="sr-only" id="uses-h">What it is for</h2>
     <div class="wrap">
       <div class="use use-present">
-        <h3>Stay present</h3>
-        <p>A zero-pixel mouse nudge every 60 seconds resets the Windows idle timer. Chat apps keep showing you as available, and the PC doesn’t sleep while you read.</p>
+        <h3>Keep the PC active</h3>
+        <p>A zero-pixel mouse nudge every 60 seconds resets the Windows idle timer. Your favourite programs see an active PC (Teams, for example, keeps showing you as available), and the PC doesn’t sleep while you read.</p>
         <p class="how"><svg aria-hidden="true"><use href="#t2"/></svg>One click: state 2.</p>
       </div>
       <div class="use use-lid">
@@ -135,13 +135,13 @@
         <figure class="fig">
           <figcaption>
             <h3>Closing the lid</h3>
-            <p>By default Windows sleeps when you close the lid: jobs freeze and chat apps show you as Away. In state 3 the screen turns off but the PC keeps running, locked or not.</p>
+            <p>By default Windows sleeps when you close the lid: jobs freeze until you open it again. In state 3 the screen turns off but the PC keeps running, locked or not.</p>
             <p>A closed laptop that works still makes heat, so keep it out of a bag. On battery, state 3 switches itself off at 10 %.</p>
           </figcaption>
           <div class="dg">
             <picture>
               <source srcset="assets/img/diagram-lid-dark.svg" media="(prefers-color-scheme: dark)">
-              <img src="assets/img/diagram-lid.svg" width="760" height="346" loading="lazy" alt="Two timelines. Windows default: when the lid closes, the pulse goes flat, the PC sleeps and chat shows Away. State 3: the pulse keeps beating with the screen off and ends on a check.">
+              <img src="assets/img/diagram-lid.svg" width="760" height="346" loading="lazy" alt="Two timelines. Windows default: when the lid closes, the pulse goes flat, the PC sleeps and jobs freeze. State 3: the pulse keeps beating with the screen off and ends on a check.">
             </picture>
             <a class="dg-open" href="assets/img/diagram-lid.svg">Open the diagram full size</a>
           </div>
@@ -196,8 +196,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code></pre><b
       <h2 id="faq-h">Questions</h2>
       <div class="faq">
         <details>
-          <summary>Does it keep me Available in Teams or Slack?</summary>
-          <p>Yes, while your session is open. Chat apps switch you to Away after a few minutes without keyboard or mouse input; the zero-pixel move resets that timer. Staying Alive doesn’t touch the apps themselves.</p>
+          <summary>Does it work with Teams, Slack and other apps that follow your activity?</summary>
+          <p>Yes, while your session is open. These apps rely on the Windows idle timer, which the zero-pixel move resets every minute. Staying Alive doesn’t touch the apps themselves.</p>
         </details>
         <details>
           <summary>Why do I show as Away when my PC is locked?</summary>
@@ -205,7 +205,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code></pre><b
         </details>
         <details>
           <summary>Is it allowed at work?</summary>
-          <p>That depends on your employer: some forbid tools that keep a computer awake or a status available. Check your company’s rules. Staying Alive doesn’t hide: it sits in the notification area and in Installed apps.</p>
+          <p>That depends on your employer: some forbid tools that keep a computer active. Check your company’s rules. Staying Alive doesn’t hide: it sits in the notification area and in Installed apps.</p>
         </details>
         <details>
           <summary>My organisation manages power settings.</summary>
