@@ -1,0 +1,88 @@
+/*
+  Staying Alive design tokens, direction "Signal".
+  Flat fields of presence green, gold and ink blue; heavy condensed display type.
+  Every text pair below passes WCAG AA (4.5:1). #6BB700 and #E8B014 are for
+  fields and shapes only: never text on white, never white text on them.
+*/
+
+:root {
+  /* Brand colours. Green, gold and grey are fixed by the tray icons. */
+  --sa-green: #6BB700;      /* presence green: state 2 disc, fields */
+  --sa-gold: #E8B014;       /* lid gold: state 3 ring, fields, accents */
+  --sa-grey: #8A8886;       /* off grey: state 1 ring */
+  --sa-ink: #142B5C;        /* ink blue: text, night fields */
+  --sa-night: #0F2149;      /* deep field */
+  --sa-abyss: #0A1633;      /* deepest field (dark theme, state 3) */
+  --sa-pine: #2F6600;       /* green for text on light */
+  --sa-lime: #8FD13A;       /* green for text on ink */
+  --sa-sprout: #E4F1CF;     /* soft green field */
+  --sa-chalk: #F1F2EE;      /* quiet field */
+  --sa-white: #FFFFFF;
+  --sa-slate: #46526E;      /* muted text on light */
+  --sa-fog: #B9C3D8;        /* muted text on ink */
+  --sa-haze: #C9CEDA;       /* hairlines on light */
+  --sa-dusk: #2C4579;       /* hairlines on ink */
+
+  /* Type. One self-hosted display face; everything else is the system stack. */
+  --font-display: "Barlow Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step-display: clamp(3.25rem, 2rem + 5.2vw, 5.5rem);  /* 52 to 88 px */
+  --step-h2: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);     /* 36 to 56 px */
+  --step-h3: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);  /* 26 to 34 px */
+  --step-body: 1.0625rem;                                /* 17 px */
+  --step-small: 0.875rem;                                /* 14 px */
+
+  /* Shape. Square-ish corners and thick strokes, like the pulse. */
+  --radius: 6px;
+  --radius-small: 4px;
+  --stroke: 3px;
+  --pulse: 9px;
+
+  /* Semantic tokens, light theme. */
+  color-scheme: light dark;
+  --bg: var(--sa-white);
+  --surface: var(--sa-chalk);
+  --text: var(--sa-ink);
+  --text-muted: var(--sa-slate);
+  --link: var(--sa-pine);
+  --line: var(--sa-ink);
+  --line-soft: var(--sa-haze);
+  --focus: var(--sa-ink);
+  --on-field: var(--sa-ink);       /* text on green or gold fields */
+  --btn-bg: var(--sa-ink);
+  --btn-fg: var(--sa-white);
+
+  --state-off-bg: var(--sa-chalk);
+  --state-off-fg: var(--sa-ink);
+  --state-on-bg: var(--sa-sprout);
+  --state-on-fg: var(--sa-ink);
+  --state-lid-bg: var(--sa-ink);
+  --state-lid-fg: var(--sa-white);
+  --state-lid-accent: var(--sa-gold);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--sa-ink);
+    --surface: var(--sa-night);
+    --text: var(--sa-white);
+    --text-muted: var(--sa-fog);
+    --link: var(--sa-lime);
+    --line: var(--sa-fog);
+    --line-soft: var(--sa-dusk);
+    --focus: var(--sa-gold);
+    --on-field: var(--sa-ink);
+    --btn-bg: var(--sa-green);
+    --btn-fg: var(--sa-ink);
+
+    --state-off-bg: var(--sa-night);
+    --state-off-fg: var(--sa-white);
+    --state-on-bg: var(--sa-green);
+    --state-on-fg: var(--sa-ink);
+    --state-lid-bg: var(--sa-abyss);
+    --state-lid-fg: var(--sa-white);
+    --state-lid-accent: var(--sa-gold);
+  }
+}

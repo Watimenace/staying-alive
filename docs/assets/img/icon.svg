@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="t">
+  <title id="t">Staying Alive</title>
+  <defs><clipPath id="c"><rect width="32" height="32" rx="7"/></clipPath></defs>
+  <rect width="32" height="32" rx="7" fill="#6BB700"/>
+  <path clip-path="url(#c)" d="M0,18.2 H8.4 L11.4,10.6 L15.1,24.2 L26.6,7.4" fill="none" stroke="#142B5C" stroke-width="4.3" stroke-linejoin="miter" stroke-linecap="butt"/>
+</svg>
