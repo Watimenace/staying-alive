@@ -61,7 +61,7 @@ The tool is copied to `%LOCALAPPDATA%\Programs\StayingAlive`, gets a Start menu 
 irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 | iex
 ```
 
-The installer downloads the zip of the same release and checks its SHA256 before installing anything. If you prefer to read it first (a good habit with any one-liner):
+The installer downloads the zip of the same release and checks it against the release's `SHA256SUMS.txt` before installing anything, so a damaged or incomplete download stops there. Releases are immutable, and the attestation below proves where the zip was built. If you prefer to read it first (a good habit with any one-liner):
 
 ```powershell
 irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 -OutFile install.ps1

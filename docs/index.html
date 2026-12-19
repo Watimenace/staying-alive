@@ -181,7 +181,7 @@
           <h3>In one line</h3>
           <p>In PowerShell:</p>
           <div class="code"><pre><code>irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 | iex</code></pre><button class="copy" type="button" hidden>Copy</button></div>
-          <p>The installer checks the SHA256 of the zip before installing anything. To read it first:</p>
+          <p>The installer checks the zip against the release’s SHA256 sums before installing anything, so a damaged download stops there. To read it first:</p>
           <div class="code"><pre><code>irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 -OutFile install.ps1
 notepad install.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code></pre><button class="copy" type="button" hidden>Copy</button></div>

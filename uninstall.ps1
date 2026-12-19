@@ -84,8 +84,11 @@ function Uninstall-StayingAlive {
     Remove-Item -LiteralPath $UninstallKey -Recurse -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $InstallDir -Recurse -Force -ErrorAction SilentlyContinue
 
-    $pending = Join-Path $StateDir 'restore.json'
-    if (Test-Path -LiteralPath $pending) { Write-Warning ($text.KeptBad -f $pending) }
+    # -Restore deletes restore.json once the values are back, or renames it restore.json.bad when
+    # it cannot use it: either file left here is the only record of the original settings.
+    $pending = @('restore.json', 'restore.json.bad') | ForEach-Object { Join-Path $StateDir $_ } |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ($pending) { Write-Warning ($text.KeptBad -f $pending) }
     elseif (-not $KeepState) { Remove-Item -LiteralPath $StateDir -Recurse -Force -ErrorAction SilentlyContinue }
 
     Write-Host "  $($text.Done)" -ForegroundColor Green

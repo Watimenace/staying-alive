@@ -61,7 +61,7 @@ L'outil est copié dans `%LOCALAPPDATA%\Programs\StayingAlive`, reçoit un racco
 irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 | iex
 ```
 
-L'installeur télécharge le zip de la même version et vérifie son SHA256 avant d'installer quoi que ce soit. Si vous préférez le lire d'abord (une bonne habitude avec toute commande en une ligne) :
+L'installeur télécharge le zip de la même version et le compare au `SHA256SUMS.txt` de la version avant d'installer quoi que ce soit : un téléchargement abîmé ou incomplet s'arrête là. Les versions sont immuables, et l'attestation ci-dessous prouve où le zip a été construit. Si vous préférez le lire d'abord (une bonne habitude avec toute commande en une ligne) :
 
 ```powershell
 irm https://github.com/watimenace/staying-alive/releases/latest/download/install.ps1 -OutFile install.ps1

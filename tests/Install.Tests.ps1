@@ -158,7 +158,6 @@ Describe 'uninstall.ps1' {
         New-Item -ItemType Directory -Path $o.StartupDir, $o.ProgramsDir, $t.State -Force | Out-Null
         Set-Content -LiteralPath (Join-Path $o.StartupDir 'Staying Alive.lnk') -Value 'x'
         Set-Content -LiteralPath (Join-Path $o.ProgramsDir 'Staying Alive.lnk') -Value 'x'
-        Set-Content -LiteralPath (Join-Path $t.State 'restore.json.bad') -Value 'x'
         New-Item -Path $o.UninstallKey -Force | Out-Null
         Mock Get-StayingAliveProcess { [pscustomobject]@{ ProcessId = 4242 } }
         Mock Stop-StayingAliveProcess { }
@@ -187,5 +186,17 @@ Describe 'uninstall.ps1' {
         Set-Content -LiteralPath (Join-Path $t.State 'restore.json') -Value '{}'
         Uninstall-StayingAlive @o -StateDir $t.State
         Test-Path -LiteralPath (Join-Path $t.State 'restore.json') | Should -BeTrue
+    }
+
+    It 'keeps the state folder and warns when the restore set restore.json.bad aside' {
+        # -Restore never leaves restore.json behind: on failure it renames it restore.json.bad,
+        # which then holds the only copy of the original values.
+        Set-Content -LiteralPath (Join-Path $t.State 'restore.json.bad') -Value '{}'
+        Mock Write-Warning { }
+
+        Uninstall-StayingAlive @o -StateDir $t.State
+
+        Test-Path -LiteralPath (Join-Path $t.State 'restore.json.bad') | Should -BeTrue
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*restore.json.bad*' }
     }
 }

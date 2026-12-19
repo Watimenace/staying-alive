@@ -16,6 +16,51 @@ BeforeAll {
     }
 }
 
+Describe 'App state' {
+    BeforeEach {
+        $script:Balloons = New-Object System.Collections.Generic.List[object]
+        $tray = [pscustomobject]@{ Visible = $false; Icon = $null; Text = '' }
+        # ShowBalloonTip(timeout, title, text, icon): record the text and whether the icon was visible.
+        $tray | Add-Member -MemberType ScriptMethod -Name ShowBalloonTip -Value {
+            $script:Balloons.Add([pscustomobject]@{ Text = $args[2]; TrayVisible = $this.Visible })
+        }
+        $items = @{}
+        foreach ($i in 1..3) { $items[$i] = [pscustomobject]@{ Checked = $false } }
+        $script:App = @{
+            Ui = Get-UiStrings -Culture 'en-US'; Policy = $false; Current = 1; BagShown = $true
+            Icons = @{ 1 = 'icon-1'; 2 = 'icon-2'; 3 = 'icon-3' }; Tray = $tray
+            Timer = [pscustomobject]@{ Enabled = $false }; Items = $items
+        }
+        Mock Send-ZeroMouseMove { }
+        Mock Enable-SystemRequired { }
+        Mock Disable-SystemRequired { }
+        Mock Enable-LidOverride { }
+        Mock Get-BatteryStatus { [pscustomobject]@{ OnBattery = $false; Percent = 100 } }
+    }
+
+    It 'shows the tray icon before the startup restore, so its warning is not lost' {
+        Mock Restore-PowerSettings { $script:RestoreFailed = $true; $false }
+
+        Start-AppTray
+
+        $script:Balloons.Count | Should -Be 1
+        $script:Balloons[0].Text | Should -Be $script:App.Ui.RestoreBad
+        $script:Balloons[0].TrayVisible | Should -BeTrue
+        $script:App.Tray.Icon | Should -Be 'icon-1'
+    }
+
+    It 'choosing state 3 again while in state 3 changes nothing' {
+        $script:App.Current = 3
+        Mock Restore-PowerSettings { $false }
+
+        Set-AppState -State 3
+
+        Should -Invoke Enable-LidOverride -Times 0
+        Should -Invoke Restore-PowerSettings -Times 0
+        $script:App.Current | Should -Be 3
+    }
+}
+
 Describe 'Get-NextState' {
     It 'goes from <Current> to <Next> when the lid mode is available' -ForEach @(
         @{ Current = 1; Next = 2 }
