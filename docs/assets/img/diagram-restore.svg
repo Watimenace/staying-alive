@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="436" viewBox="0 0 760 436" role="img" aria-labelledby="title desc">
+<title id="title">How your power settings are saved and put back</title>
+<desc id="desc">1 Save: the lid action and sleep timeout, with their power plan, are written to restore.json, which is never overwritten. 2 Change: the lid does nothing, sleep is set to Never, and a power request keeps jobs running. Then one of three things happens: you leave the third state (a click, or battery at 10 %), you quit or the session ends, or the tool crashes or the PC loses power. 3 Restore: the saved values go back to the saved power plan, at once or at the next start after a crash, and restore.json is deleted.</desc>
+<style>.d{font-family:"Barlow Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif;font-weight:700;font-stretch:condensed}.b{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,sans-serif}.t{fill:#142B5C}.m{fill:#46526E}.c0{fill:#F1F2EE;stroke:none;stroke-width:3}.t0{fill:#142B5C}.c1{fill:#E4F1CF;stroke:none;stroke-width:3}.t1{fill:#142B5C}.c2{fill:#142B5C;stroke:none;stroke-width:3}.t2{fill:#FFFFFF}.cg{fill:#6BB700}.tg{fill:#142B5C}.cc{fill:none;stroke:#142B5C;stroke-width:3}.ln{fill:none;stroke:#142B5C;stroke-width:8;stroke-linejoin:miter}.ah{fill:#142B5C}.mk{stroke:#142B5C;stroke-width:3}.pu{fill:none;stroke:#6BB700;stroke-width:7;stroke-linejoin:miter}.fl{fill:none;stroke:#8A8886;stroke-width:7}</style>
+<rect x="1.5" y="1.5" width="333" height="121" rx="6" class="c0"/>
+<text x="18" y="42" class="d t0" font-size="34">1</text>
+<text x="46" y="40" class="d t0" font-size="24">Save the originals</text>
+<text x="18" y="70" class="b t0" font-size="14">Lid action and sleep timeout,</text>
+<text x="18" y="91" class="b t0" font-size="14">with their power plan, go to</text>
+<text x="18" y="112" class="b t0" font-size="14">restore.json, never overwritten.</text>
+<path d="M344,62 H402" class="ln"/><path d="M398,48 L416,62 L398,76 Z" class="ah"/>
+<rect x="421.5" y="1.5" width="337" height="121" rx="6" class="c2"/>
+<text x="438" y="42" class="d t2" font-size="34">2</text>
+<text x="466" y="40" class="d t2" font-size="24">Change them</text>
+<text x="438" y="70" class="b t2" font-size="14">Lid: do nothing. Sleep: Never.</text>
+<text x="438" y="91" class="b t2" font-size="14">A power request keeps jobs</text>
+<text x="438" y="112" class="b t2" font-size="14">running, screen off or locked.</text>
+<path d="M590,124 V152 M114,152 H646" class="ln"/>
+<path d="M118,152 V172" class="ln"/><path d="M106,170 L118,186 L130,170 Z" class="ah"/>
+<rect x="1.5" y="187.5" width="233" height="65" rx="6" class="cc"/>
+<text x="16" y="214" class="d t" font-size="20">Leave state 3</text>
+<text x="16" y="239" class="b m" font-size="13.5">a click, or battery at 10 %</text>
+<path d="M118,254 V278" class="ln"/><path d="M106,276 L118,292 L130,276 Z" class="ah"/>
+<path d="M380,152 V172" class="ln"/><path d="M368,170 L380,186 L392,170 Z" class="ah"/>
+<rect x="263.5" y="187.5" width="233" height="65" rx="6" class="cc"/>
+<text x="278" y="214" class="d t" font-size="20">Quit or session end</text>
+<text x="278" y="239" class="b m" font-size="13.5">sign out, restart, shut down</text>
+<path d="M380,254 V278" class="ln"/><path d="M368,276 L380,292 L392,276 Z" class="ah"/>
+<path d="M642,152 V172" class="ln"/><path d="M630,170 L642,186 L654,170 Z" class="ah"/>
+<rect x="525.5" y="187.5" width="233" height="65" rx="6" class="cc"/>
+<text x="540" y="214" class="d t" font-size="20">Crash or power loss</text>
+<text x="540" y="239" class="b m" font-size="13.5">restored at the next start</text>
+<path d="M642,254 V278" class="ln"/><path d="M630,276 L642,292 L654,276 Z" class="ah"/>
+<rect x="0" y="292" width="760" height="104" rx="6" class="cg"/>
+<text x="18" y="334" class="d tg" font-size="34">3</text>
+<text x="46" y="332" class="d tg" font-size="24">Restore</text>
+<text x="18" y="362" class="b tg" font-size="14.5">The saved values go back to the saved power plan, even if another plan is now active.</text>
+<text x="18" y="383" class="b tg" font-size="14.5">Then restore.json is deleted.</text>
+<text x="0" y="426" class="b m" font-size="13.5">A damaged restore.json is renamed restore.json.bad, a warning is shown and nothing is written.</text>
+</svg>
