@@ -198,7 +198,7 @@ Chacun de ces outils fait bien ce pour quoi il a été conçu. Staying Alive ré
 
 ## Testé sur
 
-Windows 11 avec veille moderne (S0), Windows PowerShell 5.1. Les API utilisées existent depuis Windows 10 1809, et le troisième statut devrait fonctionner sur les portables à veille classique S3, mais ces cas ne sont pas encore testés. Vos retours sont les bienvenus.
+Windows 11 avec veille moderne (S0), Windows PowerShell 5.1, y compris le troisième statut capot fermé, session verrouillée et sur batterie. Les API utilisées existent depuis Windows 10 1809, et le troisième statut devrait fonctionner sur les portables à veille classique S3, mais ces cas ne sont pas encore testés. Vos retours sont les bienvenus.
 
 ## Contribuer
 

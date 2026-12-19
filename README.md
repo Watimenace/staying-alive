@@ -198,7 +198,7 @@ Each of these tools is good at what it was built for. Staying Alive covers both 
 
 ## Tested on
 
-Windows 11 with Modern Standby (S0), Windows PowerShell 5.1. The APIs used exist on Windows 10 1809 and later, and the third state should work on laptops with classic S3 sleep, but those are not tested yet. Reports are welcome.
+Windows 11 with Modern Standby (S0), Windows PowerShell 5.1, including the third state with the lid closed, the session locked and the laptop on battery. The APIs used exist on Windows 10 1809 and later, and the third state should work on laptops with classic S3 sleep, but those are not tested yet. Reports are welcome.
 
 ## Contributing
 
