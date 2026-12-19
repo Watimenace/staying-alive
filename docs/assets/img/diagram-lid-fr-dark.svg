@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="346" viewBox="0 0 760 346" role="img" aria-labelledby="title desc">
+<title id="title">Ce qui se passe quand on ferme le capot</title>
+<desc id="desc">Deux frises. Windows par défaut : capot fermé, le PC se met en veille, les tâches gèlent et le statut passe Absent. Troisième statut de Staying Alive : capot fermé, l’écran s’éteint mais le PC continue et les tâches avancent. Quitter le troisième statut remet les réglages d’origine.</desc>
+<style>.d{font-family:"Barlow Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif;font-weight:700;font-stretch:condensed}.b{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,sans-serif}.t{fill:#FFFFFF}.m{fill:#B9C3D8}.c0{fill:#0F2149;stroke:#2C4579;stroke-width:3}.t0{fill:#FFFFFF}.c1{fill:#0F2149;stroke:#6BB700;stroke-width:3}.t1{fill:#FFFFFF}.c2{fill:#0A1633;stroke:#E8B014;stroke-width:3}.t2{fill:#FFFFFF}.cg{fill:#6BB700}.tg{fill:#142B5C}.cc{fill:none;stroke:#B9C3D8;stroke-width:3}.ln{fill:none;stroke:#B9C3D8;stroke-width:8;stroke-linejoin:miter}.ah{fill:#B9C3D8}.mk{stroke:#B9C3D8;stroke-width:3}.pu{fill:none;stroke:#6BB700;stroke-width:7;stroke-linejoin:miter}.fl{fill:none;stroke:#8A8886;stroke-width:7}</style>
+<rect x="393.5" y="173.5" width="361" height="123" rx="6" class="c2"/>
+<text x="392" y="24" class="d t" font-size="20" text-anchor="middle">Capot fermé</text>
+<path d="M392,34 V298" class="mk"/>
+<text x="0" y="106" class="d t" font-size="22">Windows par défaut</text>
+<text x="0" y="130" class="b m" font-size="14">capot fermé = veille</text>
+<path d="M190,110 H222 L232,118 L244,76 L256,128 L266,110 H312 L322,118 L334,76 L346,128 L356,110 H392" class="pu"/>
+<path d="M392,110 H756" class="fl"/>
+<text x="410" y="152" class="b m" font-size="14.5">Veille : tâches gelées, statut Absent.</text>
+<g transform="translate(0 194) scale(0.875)"><circle cx="16" cy="16" r="16" fill="#E8B014"/><circle cx="16" cy="16" r="11" fill="#6BB700"/><polyline points="10,16 14,20 22,12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></g>
+<text x="36" y="216" class="d t" font-size="22">Staying Alive</text>
+<text x="0" y="244" class="b m" font-size="14">statut 3</text>
+<path d="M190,238 H222 L232,246 L244,204 L256,256 L266,238 H312 L322,246 L334,204 L346,256 L356,238 H422 L432,246 L444,204 L456,256 L466,238 H522 L532,246 L544,204 L556,256 L566,238 H622 L632,246 L644,204 L656,256 L666,238 H690 L704,252 L736,210" class="pu"/>
+<text x="410" y="282" class="b t2" font-size="14.5">Écran éteint : les tâches continuent.</text>
+<text x="0" y="336" class="b m" font-size="14.5">En quittant le statut 3, les réglages d’origine du capot et de la veille reviennent.</text>
+</svg>

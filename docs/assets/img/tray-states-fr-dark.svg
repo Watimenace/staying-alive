@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-labelledby="title desc">
+<title id="title">Les trois icônes de Staying Alive</title>
+<desc id="desc">1 Désactivé : un anneau gris, Windows comme d’habitude. 2 Actif : un disque vert avec un validé blanc, votre statut reste Disponible. 3 Même capot fermé : le même validé dans un anneau doré, le PC continue de tourner capot fermé.</desc>
+<style>.d{font-family:"Barlow Condensed","Bahnschrift Condensed",Bahnschrift,"Arial Narrow",sans-serif;font-weight:700;font-stretch:condensed}.b{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,sans-serif}.t{fill:#FFFFFF}.m{fill:#B9C3D8}.c0{fill:#0F2149;stroke:#2C4579;stroke-width:3}.t0{fill:#FFFFFF}.c1{fill:#0F2149;stroke:#6BB700;stroke-width:3}.t1{fill:#FFFFFF}.c2{fill:#0A1633;stroke:#E8B014;stroke-width:3}.t2{fill:#FFFFFF}.cg{fill:#6BB700}.tg{fill:#142B5C}.cc{fill:none;stroke:#B9C3D8;stroke-width:3}.ln{fill:none;stroke:#B9C3D8;stroke-width:8;stroke-linejoin:miter}.ah{fill:#B9C3D8}.mk{stroke:#B9C3D8;stroke-width:3}.pu{fill:none;stroke:#6BB700;stroke-width:7;stroke-linejoin:miter}.fl{fill:none;stroke:#8A8886;stroke-width:7}</style>
+<rect x="1.5" y="1.5" width="229" height="197" rx="6" class="c0"/>
+<text x="16" y="42" class="d t0" font-size="34">1</text>
+<g transform="translate(80 34) scale(2.25)"><circle cx="16" cy="16" r="13" fill="none" stroke="#8A8886" stroke-width="4"/></g>
+<text x="116" y="150" class="d t0" font-size="26" text-anchor="middle">Désactivé</text>
+<text x="116" y="176" class="b t0" font-size="14" text-anchor="middle">Windows comme d’habitude</text>
+<rect x="245.5" y="1.5" width="229" height="197" rx="6" class="c1"/>
+<text x="260" y="42" class="d t1" font-size="34">2</text>
+<g transform="translate(324 34) scale(2.25)"><circle cx="16" cy="16" r="15" fill="#6BB700"/><polyline points="8,16 14,22 24,10" fill="none" stroke="#FFFFFF" stroke-width="4"/></g>
+<text x="360" y="150" class="d t1" font-size="26" text-anchor="middle">Actif</text>
+<text x="360" y="176" class="b t1" font-size="14" text-anchor="middle">Statut toujours Disponible</text>
+<rect x="489.5" y="1.5" width="229" height="197" rx="6" class="c2"/>
+<text x="504" y="42" class="d t2" font-size="34">3</text>
+<g transform="translate(568 34) scale(2.25)"><circle cx="16" cy="16" r="16" fill="#E8B014"/><circle cx="16" cy="16" r="11" fill="#6BB700"/><polyline points="10,16 14,20 22,12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></g>
+<text x="604" y="150" class="d t2" font-size="26" text-anchor="middle">Même capot fermé</text>
+<text x="604" y="176" class="b t2" font-size="14" text-anchor="middle">Tourne capot fermé</text>
+</svg>

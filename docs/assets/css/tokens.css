@@ -54,12 +54,17 @@
   --btn-bg: var(--sa-ink);
   --btn-fg: var(--sa-white);
 
+  /* The three state cards. In dark mode they share the night field and take the
+     state colour as a 3 px edge, so the green disc never sits on a green field. */
   --state-off-bg: var(--sa-chalk);
   --state-off-fg: var(--sa-ink);
+  --state-off-edge: transparent;
   --state-on-bg: var(--sa-sprout);
   --state-on-fg: var(--sa-ink);
+  --state-on-edge: transparent;
   --state-lid-bg: var(--sa-ink);
   --state-lid-fg: var(--sa-white);
+  --state-lid-edge: transparent;
   --state-lid-accent: var(--sa-gold);
 }
 
@@ -79,10 +84,13 @@
 
     --state-off-bg: var(--sa-night);
     --state-off-fg: var(--sa-white);
-    --state-on-bg: var(--sa-green);
-    --state-on-fg: var(--sa-ink);
+    --state-off-edge: var(--sa-dusk);
+    --state-on-bg: var(--sa-night);
+    --state-on-fg: var(--sa-white);
+    --state-on-edge: var(--sa-green);
     --state-lid-bg: var(--sa-abyss);
     --state-lid-fg: var(--sa-white);
+    --state-lid-edge: var(--sa-gold);
     --state-lid-accent: var(--sa-gold);
   }
 }
