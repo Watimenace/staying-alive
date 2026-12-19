@@ -107,7 +107,7 @@ Under the hood it uses documented Windows APIs only: `mouse_event` for the zero-
 ## FAQ
 
 <details>
-<summary><strong>Does it work with Teams, Slack and other apps that follow your activity?</strong></summary>
+<summary><strong>Does it keep me active on Teams, Slack and other apps that follow your activity?</strong></summary>
 
 Yes, while your session is open. These apps rely on the Windows idle timer (Teams, for example, shows you as Away after five minutes without keyboard or mouse input), and the zero-pixel move resets that timer every minute. Staying Alive does not touch the apps themselves.
 </details>

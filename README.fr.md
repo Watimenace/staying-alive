@@ -107,7 +107,7 @@ Sous le capot, uniquement des API Windows documentées : `mouse_event` pour le m
 ## Questions fréquentes
 
 <details>
-<summary><strong>Est-ce que ça marche avec Teams, Slack et les autres applications qui suivent votre activité ?</strong></summary>
+<summary><strong>Est-ce que ça permet de rester actif sur Teams, Slack et les autres applications qui suivent votre activité ?</strong></summary>
 
 Oui, tant que la session est ouverte. Ces applications se fient au compteur d'inactivité de Windows (Teams, par exemple, vous passe « Absent » après cinq minutes sans clavier ni souris), et le mouvement de zéro pixel remet ce compteur à zéro chaque minute. Staying Alive ne touche pas aux applications elles-mêmes.
 </details>
